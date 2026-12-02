@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#031a5f">
+  <title>EyeVoice — Sistema de Comunicação Assistida por Controlo Ocular </title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300d9ff'%3E%3Cpath d='M12 5C5.5 5 1.73 12 1.73 12S5.5 19 12 19s10.27-7 10.27-7S18.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7A2.5 2.5 0 1 0 12 14a2.5 2.5 0 0 0 0-4.5z'/%3E%3C/svg%3E">
+  
+  <!-- Bootstrap CSS e ícones (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../bootstrap/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell container-fluid">
+    <header class="border-bottom border-secoundary px-1 mx-1 mb-4 d-flex align-items-center py-3">
+      <a class="brand" href="#" aria-label="EyeVoice início">
+        <i class="bi bi-eye-fill brand-eye" aria-hidden="true"></i>
+        <span>Eye<span>Voice</span></span>
+      </a>
+      
+      <marquee class="mx-3 text-info fs-2">Comunicação Assistida por Controlo Ocular</marquee>
+      <div class="top-actions ms-auto">
+        <button class="btn top-action" id="settingsBtn" type="button" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          <i class="bi bi-gear-fill" aria-hidden="true"></i><span>Configurações</span>
+        </button>
+        <button class="icon-only" id="minimizeHelpBtn" type="button" title="Ocultar instruções" aria-label="Ocultar instruções">
+          <i class="bi bi-layout-sidebar-inset-reverse"></i>
+        </button>
+      </div>
+    </header>
+    
+    <main class="workspace">
+      <section class="main-column" aria-label="Painel de comunicação">
+        <div class="botoes quick-actions" aria-label="Frases rápidas">
+          <button class="botao quick-btn quick-food" data-phrase="Quero comida.">
+            <i class="bi bi-egg-fried"></i><span>Comida</span>
+          </button>
+          <button class="botao quick-btn quick-pain" data-phrase="Estou com dor.">
+            <i class="bi bi-bandaid-fill"></i><span>Estou com dor</span>
+          </button>
+          <button class="botao quick-btn quick-yes" data-phrase="Sim.">
+            <i class="bi bi-check-circle-fill"></i><span>Sim</span>
+          </button>
+          <button class="botao quick-btn quick-no" data-phrase="Não.">
+            <i class="bi bi-x-circle-fill"></i><span>Não</span>
+          </button>
+          <button class="botao quick-btn quick-help" data-phrase="Preciso de ajuda.">
+            <i class="bi bi-bell-fill"></i><span>Ajuda</span>
+          </button>
+        </div>
+        
+        <section class="message-panel panel" aria-label="Mensagem em formação">
+          <i class="bi bi-chat-square-dots message-icon" aria-hidden="true"></i>
+          <div class="message-content">
+            <label class="visually-hidden" for="messageText">Mensagem em formação</label>
+            <textarea id="messageText" rows="2" maxlength="100" placeholder="O que você está a formar..." aria-describedby="messageCount"></textarea>
+            <div class="suggestion-wrap">
+              <div id="word-suggestions" class="suggestions d-none" role="listbox" aria-label="Sugestões de palavras"></div>
+            </div>
+          </div>
+          <div class="message-side">
+            <span id="messageCount">0/100</span>
+            <button class="speak-btn" id="speakBtn" type="button" title="Ouvir mensagem" aria-label="Ouvir mensagem">
+              <i class="bi bi-play-fill"></i>
+            </button>
+          </div>
+        </section>
+        
+        <section class="keyboard-panel panel" aria-label="Teclado de comunicação">
+          <div class="botoes category-tabs" role="tablist" aria-label="Categorias do teclado">
+            <button class="category-btn active" data-category="letras" role="tab" aria-selected="true">Letras</button>
+            <button class="category-btn" data-category="frases" role="tab" aria-selected="false">Frases</button>
+            <button class="category-btn" data-category="simbolos" role="tab" aria-selected="false">Símbolos</button>
+            <button class="category-btn" data-category="favoritos" role="tab" aria-selected="false">Favoritos</button>
+          </div>
+          
+          <div id="keyboardArea">
+            <div class="botoes number-row" id="numberRow">
+              <button class="botao key number-key" data-value="1"><strong>1</strong></button>
+              <button class="botao key number-key" data-value="2"><strong>2</strong></button>
+              <button class="botao key number-key" data-value="3"><strong>3</strong></button>
+              <button class="botao key number-key" data-value="4"><strong>4</strong></button>
+              <button class="botao key number-key" data-value="5"><strong>5</strong></button>
+              <button class="botao key number-key" data-value="6"><strong>6</strong></button>
+              <button class="botao key number-key" data-value="7"><strong>7</strong></button>
+              <button class="botao key number-key" data-value="8"><strong>8</strong></button>
+              <button class="botao key number-key" data-value="9"><strong>9</strong></button>
+              <button class="botao key number-key" data-value="0"><strong>0</strong></button>
+            </div>
+            <div class="botoes letter-grid" id="letterGrid">
+              <button class="botao key letter-key" data-value="A">A</button>
+              <button class="botao key letter-key" data-value="B">B</button>
+              <button class="botao key letter-key" data-value="C">C</button>
+              <button class="botao key letter-key" data-value="D">D</button>
+              <button class="botao key letter-key" data-value="E">E</button>
+              <button class="botao key letter-key" data-value="F">F</button>
+              <button class="botao key letter-key" data-value="G">G</button>
+              <button class="botao key letter-key" data-value="H">H</button>
+              <button class="botao key letter-key" data-value="I">I</button>
+              <button class="botao key letter-key" data-value="J">J</button>
+              <button class="botao key letter-key" data-value="K">K</button>
+              <button class="botao key letter-key" data-value="L">L</button>
+              <button class="botao key letter-key" data-value="M">M</button>
+              <button class="botao key letter-key" data-value="N">N</button>
+              <button class="botao key letter-key" data-value="O">O</button>
+              <button class="botao key letter-key" data-value="P">P</button>
+              <button class="botao key letter-key" data-value="Q">Q</button>
+              <button class="botao key letter-key" data-value="R">R</button>
+              <button class="botao key letter-key" data-value="S">S</button>
+              <button class="botao key letter-key" data-value="T">T</button>
+              <button class="botao key letter-key" data-value="U">U</button>
+              <button class="botao key letter-key" data-value="V">V</button>
+              <button class="botao key letter-key" data-value="W">W</button>
+              <button class="botao key letter-key" data-value="X">X</button>
+              <button class="botao key letter-key" data-value="Y">Y</button>
+              <button class="botao key letter-key" data-value="Z">Z</button>
+            </div>
+            <div class="botoes d-flex flex-wrap gap-3 my-3 action-row">
+              <button class="botao action-btn" id="backBtn"><i class="bi bi-arrow-left"></i><span>Voltar</span></button>
+              <button class="botao action-btn" id="clearBtn"><i class="bi bi-trash3-fill"></i><span>Apagar</span></button>
+              <button class="botao action-btn space-btn" id="spaceBtn"><i class="bi bi-dash-lg"></i><span>Espaço</span></button>
+              <button class="botao action-btn confirm-btn" id="confirmBtn"><i class="bi bi-arrow-right"></i><span>Confirmar</span></button>
+            </div>
+          </div>
+          <div id="phraseArea" class="preset-grid d-none"></div>
+        </section>
+      </section>
+      
+      <aside class="side-column" id="sideColumn" aria-label="Resposta por piscada e instruções">
+        <section class="camera-panel panel" id="eyePanel">
+          <div class="side-heading">
+            <i class="bi bi-camera-video-fill"></i>
+            <span>Câmara e piscada</span>
+            <span class="status-dot" id="eyeStatusDot"></span>
+            <small id="eyeStatus">desligada</small>
+          </div>
+          <div class="camera-frame">
+            <video id="cameraVideo" autoplay muted playsinline></video>
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <i class="bi bi-person-bounding-box"></i>
+              <span>Pré-visualização da câmara</span>
+            </div>
+            <div class="face-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="eye-metrics">
+            <div class="eye-metric">
+              <span class="eye-label">Abertura do olhar (EAR)</span>
+              <strong id="earValue">—</strong>
+            </div>
+            <div class="eye-metric">
+              <span class="eye-label">Última resposta</span>
+              <strong id="lastBlink">—</strong>
+            </div>
+          </div>
+          <div class="camera-status">
+            <i class="bi bi-info-circle-fill"></i>
+            <span id="faceStatus">Câmara desligada. Toque em “Ativar câmara”.</span>
+          </div>
+          <button class="btn camera-toggle" id="cameraBtn" type="button">
+            <i class="bi bi-camera-video"></i> <span id="cameraBtnLabel">Ativar câmara</span>
+          </button>
+          <button class="btn scan-toggle" id="scanBtn" type="button">
+            <i class="bi bi-eye-fill"></i> <span id="scanBtnLabel">Iniciar varrimento</span>
+          </button>
+
+          <p class="small-note">
+            Deteção local com <strong>MediaPipe (JavaScript)</strong>: piscada curta = Sim; piscada dupla = Não.
+            No telemóvel, use os botões <strong>Sim</strong> e <strong>Não</strong> em baixo no ecrã.
+            A câmara exige ligação em <code>https</code> ou <code>localhost</code>.
+          </p>
+        </section>
+        
+        <section class="help-panel panel" id="helpPanel">
+          <h2 class="side-heading"><i class="bi bi-lightbulb-fill"></i>Como funciona?</h2>
+          <ol class="instructions">
+            <li><span>1</span>
+              <p>O varrimento percorre as <strong>linhas</strong> do ecrã (frases rápidas, números, fileiras de letras, ações).</p>
+            </li>
+            <li><span>2</span>
+              <p>Pisque <strong>uma vez</strong> (Sim) na linha desejada: o varrimento entra nela e percorre os botões um a um.</p>
+            </li>
+            <li><span>3</span>
+              <p>Pisque outra vez (Sim) para escolher o botão destacado (letra, frase ou ação).</p>
+            </li>
+            <li><span>4</span>
+              <p>Pisque <strong>duas vezes</strong> (Não) para saltar a linha atual sem escolher.</p>
+            </li>
+            <li><span>5</span>
+              <p>Quando a mensagem estiver pronta, escolha <strong>Confirmar</strong> para a ouvir em voz alta.</p>
+            </li>
+          </ol>
+          <p class="small-note">No computador use <kbd>Enter</kbd> (Sim) e <kbd>Esc</kbd> (Não); no telemóvel use os botões flutuantes em baixo. A câmara deteta piscadas com MediaPipe (JS).</p>
+        </section>
+      </aside>
+    </main>
+    
+    <footer class="statusbar">
+      <span class="online-indicator"></span><span id="systemStatus">Sistema online</span>
+      <span id="scanMode" class="scan-mode" aria-live="polite">Varrimento parado</span>
+      <span class="footer-spacer"></span>
+      <i class="bi bi-volume-up-fill"></i><span id="speechStatus">Síntese de voz disponível</span>
+    </footer>
+  </div>
+  
+  <div class="floating-actions" aria-label="Resposta rápida no ecrã tátil">
+    <button class="float-btn float-no" id="floatNoBtn" type="button">
+      <i class="bi bi-x-lg" aria-hidden="true"></i><span>Não</span>
+    </button>
+    <button class="float-btn float-yes" id="floatYesBtn" type="button">
+      <i class="bi bi-check-lg" aria-hidden="true"></i><span>Sim</span>
+    </button>
+  </div>
+  
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast text-bg-dark border-info" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">Mensagem</div>
+        <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content settings-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="settingsTitle"><i class="bi bi-gear-fill me-2"></i>Configurações</h2>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <label for="scanSpeed" class="form-label">Velocidade do varrimento: <strong id="scanSpeedValue">1,6 s</strong></label>
+          <input id="scanSpeed" type="range" class="form-range" min="700" max="3000" step="100" value="1600">
+          
+          <label for="blinkThreshold" class="form-label mt-3">Sensibilidade da piscada (limiar EAR): <strong id="blinkThresholdValue">0,20</strong></label>
+          <input id="blinkThreshold" type="range" class="form-range" min="0.12" max="0.32" step="0.01" value="0.20">
+          <p class="small-note">Limiar baixo deteta piscadas subtis; limiar alto exige fechar os olhos por mais tempo. Aplica-se à câmara MediaPipe.</p>
+          
+          <label for="voiceSelect" class="form-label mt-3">Voz de leitura</label>
+          <select id="voiceSelect" class="form-select"></select>
+          
+          <label for="customWord" class="form-label mt-3">Adicionar palavra pessoal ao dicionário</label>
+          <div class="input-group">
+            <input id="customWord" class="form-control" maxlength="40" placeholder="Ex.: fisioterapia">
+            <button class="btn btn-info" id="addWordBtn" type="button">Adicionar</button>
+          </div>
+          <p class="small-note">As palavras pessoais ficam guardadas neste dispositivo. O dicionário online necessita de ligação à internet.</p>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline-info" data-bs-dismiss="modal">Fechar</button></div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="../bootstrap/bootstrap.bundle.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="detector.js"></script>
+</body>
+
+</html>
